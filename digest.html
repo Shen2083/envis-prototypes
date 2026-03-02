@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envis - Weekly Digest Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --envis-green: #1B6B4A;
+    --envis-green-light: #E8F5EE;
+    --envis-green-soft: #2E9D6B;
+    --warm-bg: #F2F0EB;
+    --warm-bg-alt: #F5F3EE;
+    --card-bg: #FAFAF7;
+    --text-primary: #2C2C2C;
+    --text-secondary: #6B6B6B;
+    --text-muted: #9A9A9A;
+    --border: #E5E2DB;
+    --white: #FFFFFF;
+    --goal-green: #1B6B4A;
+    --goal-amber: #9B7A2F;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+  }
+
+  /* Header */
+  .page-header {
+    text-align: center;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeDown 0.6s ease forwards;
+  }
+  .page-header-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 6px;
+  }
+  .page-header-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 22px; color: var(--text-primary); font-weight: 400;
+  }
+
+  /* Scenario Selector */
+  .scenario-bar {
+    display: flex; gap: 4px;
+    background: var(--warm-bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 4px;
+    margin-bottom: 28px;
+    width: 100%; max-width: 560px;
+    opacity: 0;
+    animation: fadeDown 0.5s ease 0.15s forwards;
+  }
+  .scenario-btn {
+    flex: 1;
+    padding: 10px 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: none; border-radius: 7px;
+    cursor: pointer; transition: all 0.2s ease;
+    white-space: nowrap; line-height: 1.3; text-align: center;
+  }
+  .scenario-btn.active {
+    background: var(--white);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+  }
+  .scenario-btn:hover:not(.active) { color: var(--text-secondary); }
+
+  /* Email Container */
+  .email-frame {
+    width: 100%; max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.25s forwards;
+  }
+
+  .email-chrome {
+    background: var(--white);
+    border-radius: 12px 12px 0 0;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .email-chrome-row {
+    display: flex; align-items: baseline; gap: 8px; font-size: 12.5px;
+  }
+  .email-chrome-label { color: var(--text-muted); min-width: 52px; font-weight: 500; }
+  .email-chrome-value { color: var(--text-secondary); }
+  .email-chrome-subject {
+    font-size: 15px; font-weight: 600;
+    color: var(--text-primary); margin-top: 4px;
+  }
+
+  /* Email Body */
+  .email-body {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    padding: 36px 32px 40px;
+  }
+
+  .email-greeting {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px; color: var(--text-primary);
+    margin-bottom: 28px; line-height: 1.5;
+  }
+
+  /* Section Label */
+  .section-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--envis-green);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* Snapshot */
+  .snapshot-section { margin-bottom: 32px; }
+  .snapshot-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-bottom: 14px;
+  }
+  .snapshot-card {
+    background: var(--card-bg);
+    border-radius: 10px; padding: 16px;
+    border: 1px solid var(--border);
+  }
+  .snapshot-card-label {
+    font-size: 11.5px; color: var(--text-muted);
+    margin-bottom: 4px; font-weight: 500;
+  }
+  .snapshot-card-value {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 24px; color: var(--text-primary); font-weight: 400;
+  }
+  .snapshot-card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .snapshot-breakdown {
+    display: flex; justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--card-bg);
+    border-radius: 10px; border: 1px solid var(--border);
+  }
+  .snapshot-breakdown-item { text-align: center; }
+  .snapshot-breakdown-label {
+    font-size: 11px; color: var(--text-muted);
+    margin-bottom: 3px; font-weight: 500;
+  }
+  .snapshot-breakdown-value {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px; color: var(--text-secondary);
+  }
+  .snapshot-breakdown-divider { width: 1px; background: var(--border); }
+
+  /* Goal */
+  .goal-section { margin-bottom: 32px; }
+  .goal-container {
+    background: var(--card-bg);
+    border-radius: 10px; padding: 20px;
+    border: 1px solid var(--border);
+  }
+  .goal-name {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px; color: var(--text-primary); margin-bottom: 12px;
+  }
+  .goal-progress-bar-track {
+    height: 6px; background: var(--border);
+    border-radius: 3px; margin-bottom: 10px; overflow: hidden;
+  }
+  .goal-progress-bar-fill {
+    height: 100%; border-radius: 3px; transition: width 0.6s ease;
+  }
+  .goal-progress-bar-fill.on-track { background: var(--envis-green-soft); }
+  .goal-progress-bar-fill.needs-attention { background: var(--goal-amber); }
+
+  .goal-progress-row {
+    display: flex; justify-content: space-between;
+    align-items: baseline; margin-bottom: 4px;
+  }
+  .goal-progress-amount {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 15px; color: var(--text-primary);
+  }
+  .goal-progress-target { font-size: 13px; color: var(--text-muted); }
+
+  .goal-source {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-muted);
+    margin-bottom: 10px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .goal-source-icon {
+    width: 16px; height: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .goal-source-icon svg { width: 14px; height: 14px; color: var(--text-muted); }
+
+  .goal-note {
+    font-size: 13.5px; color: var(--text-secondary);
+    line-height: 1.55; margin-top: 10px;
+  }
+  .goal-contribution {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 500;
+    color: var(--envis-green);
+    background: var(--envis-green-light);
+    padding: 3px 8px; border-radius: 4px;
+    margin-top: 8px;
+  }
+
+  /* Nudge */
+  .nudge-section { margin-bottom: 12px; }
+  .nudge-container {
+    border-left: 3px solid var(--envis-green);
+    padding: 20px 22px;
+    background: var(--envis-green-light);
+    border-radius: 0 10px 10px 0;
+  }
+  .nudge-text {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 15px; line-height: 1.7;
+    color: var(--text-primary);
+    font-weight: 300; font-style: italic;
+  }
+
+  /* Feedback */
+  .feedback-prompt {
+    text-align: center; padding: 20px 16px;
+    margin-top: 28px; border-top: 1px solid var(--border);
+  }
+  .feedback-prompt p {
+    font-size: 13px; color: var(--text-muted);
+    line-height: 1.55; font-style: italic;
+  }
+
+  /* Footer */
+  .email-footer {
+    text-align: center; padding-top: 24px;
+    margin-top: 8px; border-top: 1px solid var(--border);
+  }
+  .email-footer-logo {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 14px;
+    letter-spacing: 1.5px; color: var(--envis-green);
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .email-footer-tagline {
+    font-size: 12px; color: var(--text-muted); line-height: 1.5;
+  }
+
+  /* Digest badge */
+  .digest-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--text-muted);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  /* Annotation */
+  .annotation {
+    max-width: 560px; width: 100%;
+    margin-top: 24px; padding: 20px 24px;
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.35s forwards;
+  }
+  .annotation-title {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--envis-green); margin-bottom: 10px;
+  }
+  .annotation-text {
+    font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;
+  }
+  .annotation-text strong { color: var(--text-primary); font-weight: 500; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .digest-transition { animation: fadeUp 0.3s ease forwards; }
+
+  @media (max-width: 580px) {
+    .page-wrapper { padding: 24px 12px 40px; }
+    .email-body { padding: 28px 20px 32px; }
+    .scenario-btn { font-size: 11px; padding: 8px 4px; }
+    .snapshot-card-value { font-size: 20px; }
+    .nudge-container { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div class="page-header-label">Prototype</div>
+    <div class="page-header-title">The Weekly Digest</div>
+  </div>
+
+  <div class="scenario-bar">
+    <button class="scenario-btn active" onclick="showScenario('steady')">Steady Week</button>
+    <button class="scenario-btn" onclick="showScenario('high_spend')">High Spend</button>
+    <button class="scenario-btn" onclick="showScenario('goal_stalled')">Goal Stalled</button>
+    <button class="scenario-btn" onclick="showScenario('strong_progress')">Strong Progress</button>
+    <button class="scenario-btn" onclick="showScenario('with_feedback')">Week 4</button>
+  </div>
+
+  <div class="email-frame">
+    <div class="email-chrome">
+      <div class="email-chrome-row">
+        <span class="email-chrome-label">From</span>
+        <span class="email-chrome-value">Envis &lt;hello@envis.money&gt;</span>
+      </div>
+      <div class="email-chrome-row">
+        <span class="email-chrome-label">To</span>
+        <span class="email-chrome-value">sarah@email.com</span>
+      </div>
+      <div class="email-chrome-subject">Your week together</div>
+    </div>
+    <div class="email-body" id="email-body"></div>
+  </div>
+
+  <div class="annotation" id="annotation"></div>
+
+</div>
+
+<script>
+const scenarios = {
+  steady: {
+    digestNumber: 2,
+    greeting: "Hi Sarah and James,",
+    total: "487",
+    essentials: "312",
+    flexible: "175",
+    avg: "462",
+    buffer: "1,240",
+    goalName: "Holiday fund",
+    goalAccount: "Holiday Pot",
+    goalProvider: "Monzo",
+    goalCurrent: "870",
+    goalPrevious: "805",
+    goalTarget: "2,000",
+    goalPercent: 43.5,
+    goalOnTrack: true,
+    goalContributed: true,
+    goalContributionAmount: "65",
+    goalNote: "Up £65 since last week. At this pace, you'll reach your target by late October.",
+    nudge: "You're in a steady rhythm right now. If you've been meaning to have a quick money check-in with each other, this weekend might be a good moment. Not because anything's wrong, but because it's easier to talk when things are calm.",
+    showFeedback: false,
+    annotation: {
+      title: "Design Notes: Steady Week",
+      text: "<strong>The baseline digest.</strong> Spending is within normal range (£487 vs £462 average). Numbers are presented without judgment — no \"you're £25 over\" framing. The goal section now shows the linked account source (\"Holiday Pot, Monzo\") so the couple knows exactly where the number comes from. The contribution badge (+£65) gives a quiet sense of momentum. The nudge encourages conversation because stability is the best time to talk."
+    }
+  },
+  high_spend: {
+    digestNumber: 5,
+    greeting: "Hi Sarah and James,",
+    total: "643",
+    essentials: "328",
+    flexible: "315",
+    avg: "462",
+    buffer: "890",
+    goalName: "Holiday fund",
+    goalAccount: "Holiday Pot",
+    goalProvider: "Monzo",
+    goalCurrent: "935",
+    goalPrevious: "910",
+    goalTarget: "2,000",
+    goalPercent: 46.75,
+    goalOnTrack: true,
+    goalContributed: true,
+    goalContributionAmount: "25",
+    goalNote: "Up £25 since last week. Slower than your usual pace, but still moving forward.",
+    nudge: "Bigger week than usual. That happens, especially mid-month. Before either of you starts a mental audit, remember: one week doesn't define your finances. If something's weighing on you, a five-minute conversation now is worth more than a week of quietly worrying about it.",
+    showFeedback: false,
+    annotation: {
+      title: "Design Notes: High Spend Week",
+      text: "<strong>Spending is £643 vs £462 average (139%).</strong> Notice what the digest does NOT do: no red numbers, no \"over budget\" label, no alarm. The goal still received a contribution (£25), so the contribution badge still appears — that's important because it shows momentum even in a high-spend week. The nudge normalises the situation and pre-empts the shame spiral. It ends by encouraging a conversation, not a spending cut."
+    }
+  },
+  goal_stalled: {
+    digestNumber: 7,
+    greeting: "Hi Sarah and James,",
+    total: "589",
+    essentials: "341",
+    flexible: "248",
+    avg: "462",
+    buffer: "720",
+    goalName: "Holiday fund",
+    goalAccount: "Holiday Pot",
+    goalProvider: "Monzo",
+    goalCurrent: "935",
+    goalPrevious: "935",
+    goalTarget: "2,000",
+    goalPercent: 46.75,
+    goalOnTrack: false,
+    goalContributed: false,
+    goalContributionAmount: null,
+    goalNote: "Same as last week. That's okay, some weeks are tighter. You'd need about £95/month from here to reach your target by December.",
+    nudge: "Tight week. The holiday fund paused, and flexible spending was higher than your recent average. None of that is a problem on its own. Life has expensive weeks. The only thing that makes it harder is not talking about it. Even a quick \"how are we feeling about money this week?\" can keep you both on the same page.",
+    showFeedback: false,
+    annotation: {
+      title: "Design Notes: Goal Stalled",
+      text: "<strong>The most sensitive scenario.</strong> Spending is up AND the goal balance hasn't changed since last week. This is where most apps would trigger a red alert. Envis does the opposite. \"That's okay\" does critical emotional work. \"Some weeks are tighter\" normalises without requiring an explanation. No contribution badge appears — its absence is noted quietly, not announced. The progress bar shifts to amber, not red. The goal note says \"same as last week\" rather than \"nothing added\" — the framing matters. The nudge frames the problem as silence, not spending."
+    }
+  },
+  strong_progress: {
+    digestNumber: 6,
+    greeting: "Hi Sarah and James,",
+    total: "358",
+    essentials: "289",
+    flexible: "69",
+    avg: "462",
+    buffer: "1,520",
+    goalName: "Holiday fund",
+    goalAccount: "Holiday Pot",
+    goalProvider: "Monzo",
+    goalCurrent: "1,120",
+    goalPrevious: "1,000",
+    goalTarget: "2,000",
+    goalPercent: 56,
+    goalOnTrack: true,
+    goalContributed: true,
+    goalContributionAmount: "120",
+    goalNote: "Up £120 since last week. Your strongest week yet. At this pace, you'll reach your target by August.",
+    nudge: "You've been quietly consistent with the holiday fund. That kind of steady progress doesn't get enough credit. It's the hardest thing to maintain and you're doing it together.",
+    showFeedback: false,
+    annotation: {
+      title: "Design Notes: Strong Progress",
+      text: "<strong>Celebration without gamification.</strong> Spending is well below average and the goal surged +£120. The contribution badge is prominent but not shouty. Notice the nudge doesn't say \"great job!\" with confetti. It uses quiet acknowledgment: \"doesn't get enough credit\", \"the hardest thing to maintain\", \"you're doing it together.\" No streaks, no badges, no leaderboard. Just recognition that consistency is hard and they're managing it as a team. The goal note says \"your strongest week yet\" — the data tells the story."
+    }
+  },
+  with_feedback: {
+    digestNumber: 4,
+    greeting: "Hi Sarah and James,",
+    total: "471",
+    essentials: "305",
+    flexible: "166",
+    avg: "468",
+    buffer: "1,180",
+    goalName: "Holiday fund",
+    goalAccount: "Holiday Pot",
+    goalProvider: "Monzo",
+    goalCurrent: "980",
+    goalPrevious: "935",
+    goalTarget: "2,000",
+    goalPercent: 49,
+    goalOnTrack: true,
+    goalContributed: true,
+    goalContributionAmount: "45",
+    goalNote: "Up £45 since last week. Steady and consistent. You're nearly halfway there.",
+    nudge: "A month in. The rhythm is settling. If the weekly check-in has changed anything about how you two talk about money, even something small, that's worth noticing. And if it hasn't yet, that's fine too. Sometimes the shift is quiet.",
+    showFeedback: true,
+    annotation: {
+      title: "Design Notes: Week 4 with Feedback Prompt",
+      text: "<strong>The first digest with the feedback prompt.</strong> It appears after the 3rd digest. The prompt is deliberately low-key: \"Just reply to this email. We read everything.\" This is our primary validation mechanism — more valuable than any metric. The nudge is meta, gently drawing attention to the one-month mark. Notice \"nearly halfway\" in the goal note — marking a milestone without making it a performance metric. The goal's linked account (Holiday Pot) has been steadily climbing, building a visible track record of consistency."
+    }
+  }
+};
+
+function showScenario(key) {
+  const s = scenarios[key];
+
+  document.querySelectorAll('.scenario-btn').forEach(btn => btn.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  const feedbackHtml = s.showFeedback ? `
+    <div class="feedback-prompt">
+      <p>Quick question: has anything changed in how you and your partner talk about money since you started getting these? Just reply to this email. We read everything.</p>
+    </div>
+  ` : '';
+
+  const goalBarClass = s.goalOnTrack ? 'on-track' : 'needs-attention';
+
+  const contributionHtml = s.goalContributed ? `
+    <div class="goal-contribution">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      +&pound;${s.goalContributionAmount} since last week
+    </div>
+  ` : '';
+
+  const html = `
+    <div class="digest-badge">Digest #${s.digestNumber}</div>
+
+    <div class="email-greeting">${s.greeting}</div>
+
+    <!-- SNAPSHOT -->
+    <div class="snapshot-section">
+      <div class="section-label">Your week at a glance</div>
+      <div class="snapshot-grid">
+        <div class="snapshot-card">
+          <div class="snapshot-card-label">This week</div>
+          <div class="snapshot-card-value">&pound;${s.total}</div>
+        </div>
+        <div class="snapshot-card">
+          <div class="snapshot-card-label">4-week average</div>
+          <div class="snapshot-card-value">&pound;${s.avg}</div>
+          <div class="snapshot-card-sub">per week</div>
+        </div>
+      </div>
+      <div class="snapshot-breakdown">
+        <div class="snapshot-breakdown-item">
+          <div class="snapshot-breakdown-label">Essentials</div>
+          <div class="snapshot-breakdown-value">&pound;${s.essentials}</div>
+        </div>
+        <div class="snapshot-breakdown-divider"></div>
+        <div class="snapshot-breakdown-item">
+          <div class="snapshot-breakdown-label">Flexible</div>
+          <div class="snapshot-breakdown-value">&pound;${s.flexible}</div>
+        </div>
+        <div class="snapshot-breakdown-divider"></div>
+        <div class="snapshot-breakdown-item">
+          <div class="snapshot-breakdown-label">Buffer</div>
+          <div class="snapshot-breakdown-value">&pound;${s.buffer}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOAL -->
+    <div class="goal-section">
+      <div class="section-label">${s.goalName}</div>
+      <div class="goal-container">
+        <div class="goal-source">
+          <div class="goal-source-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+          </div>
+          Tracked from ${s.goalAccount}, ${s.goalProvider}
+        </div>
+        <div class="goal-progress-row">
+          <div class="goal-progress-amount">&pound;${s.goalCurrent}</div>
+          <div class="goal-progress-target">of &pound;${s.goalTarget}</div>
+        </div>
+        <div class="goal-progress-bar-track">
+          <div class="goal-progress-bar-fill ${goalBarClass}" style="width: ${s.goalPercent}%"></div>
+        </div>
+        ${contributionHtml}
+        <div class="goal-note">${s.goalNote}</div>
+      </div>
+    </div>
+
+    <!-- NUDGE -->
+    <div class="nudge-section">
+      <div class="section-label">From Envis</div>
+      <div class="nudge-container">
+        <div class="nudge-text">${s.nudge}</div>
+      </div>
+    </div>
+
+    ${feedbackHtml}
+
+    <!-- FOOTER -->
+    <div class="email-footer">
+      <div class="email-footer-logo">Envis</div>
+      <div class="email-footer-tagline">A shared picture. A conversation starter. Once a week.</div>
+    </div>
+  `;
+
+  const body = document.getElementById('email-body');
+  body.innerHTML = html;
+  body.classList.remove('digest-transition');
+  void body.offsetWidth;
+  body.classList.add('digest-transition');
+
+  setTimeout(() => {
+    const fill = body.querySelector('.goal-progress-bar-fill');
+    if (fill) {
+      fill.style.width = '0%';
+      void fill.offsetWidth;
+      fill.style.width = s.goalPercent + '%';
+    }
+  }, 50);
+
+  const ann = document.getElementById('annotation');
+  ann.innerHTML = `
+    <div class="annotation-title">${s.annotation.title}</div>
+    <div class="annotation-text">${s.annotation.text}</div>
+  `;
+  ann.classList.remove('digest-transition');
+  void ann.offsetWidth;
+  ann.classList.add('digest-transition');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  showScenario('steady');
+});
+</script>
+
+</body>
+</html>

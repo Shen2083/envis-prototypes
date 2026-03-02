@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envis - Get Started</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --envis-green: #1B6B4A;
+    --envis-green-light: #E8F5EE;
+    --envis-green-soft: #2E9D6B;
+    --envis-green-hover: #155A3D;
+    --warm-bg: #FAFAF7;
+    --warm-bg-alt: #F5F3EE;
+    --text-primary: #2C2C2C;
+    --text-secondary: #6B6B6B;
+    --text-muted: #9A9A9A;
+    --border: #E5E2DB;
+    --white: #FFFFFF;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+  }
+
+  .logo {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--envis-green);
+    margin-bottom: 48px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeDown 0.6s ease forwards;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 36px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.15s forwards;
+  }
+
+  /* Progress */
+  .progress-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 36px;
+  }
+  .progress-step {
+    height: 3px;
+    flex: 1;
+    background: var(--border);
+    border-radius: 2px;
+    transition: background 0.4s ease;
+  }
+  .progress-step.active { background: var(--envis-green); }
+  .progress-step.completed { background: var(--envis-green-soft); }
+
+  /* Typography */
+  .card-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+  .card-subtitle {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+  }
+
+  /* Forms */
+  .form-group { margin-bottom: 22px; }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text-primary);
+    background: var(--warm-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: all 0.2s ease;
+  }
+  .form-input:focus {
+    border-color: var(--envis-green);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(27, 107, 74, 0.08);
+  }
+  .form-input::placeholder { color: var(--text-muted); }
+  .form-input.goal-input {
+    min-height: 80px;
+    resize: none;
+    line-height: 1.5;
+  }
+  .form-hint {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    font-style: italic;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    width: 100%;
+    padding: 14px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    background: var(--envis-green);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+    letter-spacing: 0.2px;
+  }
+  .btn-primary:hover {
+    background: var(--envis-green-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-secondary {
+    width: 100%;
+    padding: 14px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+  }
+  .btn-secondary:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+  }
+
+  /* Bank Connection */
+  .bank-connection-area {
+    background: var(--warm-bg-alt);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    border: 1.5px dashed var(--border);
+  }
+  .bank-icon {
+    width: 48px; height: 48px;
+    background: var(--envis-green-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .bank-icon svg { width: 22px; height: 22px; color: var(--envis-green); }
+  .bank-title { font-weight: 500; font-size: 15px; margin-bottom: 6px; }
+  .bank-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  /* Trust Signals */
+  .trust-signals { display: flex; flex-direction: column; gap: 10px; margin: 20px 0 8px; }
+  .trust-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .trust-check {
+    width: 18px; height: 18px; min-width: 18px;
+    background: var(--envis-green-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .trust-check svg { width: 10px; height: 10px; color: var(--envis-green); }
+
+  /* Promise Box */
+  .promise-box {
+    background: var(--envis-green-light);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 24px 0;
+    border-left: 3px solid var(--envis-green);
+  }
+  .promise-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--envis-green);
+    margin-bottom: 12px;
+  }
+  .promise-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .promise-list li {
+    font-size: 14px;
+    color: var(--text-primary);
+    line-height: 1.5;
+    padding-left: 20px;
+    position: relative;
+  }
+  .promise-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 7px;
+    width: 8px; height: 8px;
+    background: var(--envis-green-soft);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  /* Account Selection Cards */
+  .account-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+  .account-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--warm-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .account-card:hover { border-color: var(--envis-green-soft); background: var(--white); }
+  .account-card.selected {
+    border-color: var(--envis-green);
+    background: var(--envis-green-light);
+    box-shadow: 0 0 0 3px rgba(27, 107, 74, 0.08);
+  }
+  .account-card input[type="radio"] {
+    position: absolute; opacity: 0; width: 0; height: 0;
+  }
+
+  .account-radio {
+    width: 20px; height: 20px; min-width: 20px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .account-card.selected .account-radio { border-color: var(--envis-green); }
+  .account-radio-dot {
+    width: 10px; height: 10px;
+    background: var(--envis-green);
+    border-radius: 50%;
+    opacity: 0; transform: scale(0);
+    transition: all 0.15s ease;
+  }
+  .account-card.selected .account-radio-dot { opacity: 1; transform: scale(1); }
+
+  .account-icon {
+    width: 36px; height: 36px;
+    background: var(--white);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+  }
+  .account-card.selected .account-icon { background: var(--white); }
+  .account-icon svg { width: 18px; height: 18px; color: var(--envis-green); }
+
+  .account-info { flex: 1; }
+  .account-name { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .account-provider { font-size: 12px; color: var(--text-muted); }
+  .account-balance {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px; color: var(--text-primary); text-align: right;
+  }
+  .account-balance-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; color: var(--text-muted); text-align: right;
+  }
+
+  .account-card.no-account { border-style: dashed; }
+  .account-card.no-account .account-name { color: var(--text-secondary); font-weight: 400; }
+
+  /* Confirmation */
+  .confirmation-icon {
+    width: 64px; height: 64px;
+    background: var(--envis-green-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .confirmation-icon svg { width: 28px; height: 28px; color: var(--envis-green); }
+
+  .confirmation-detail {
+    background: var(--warm-bg-alt);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin: 12px 0;
+  }
+  .confirmation-detail-label {
+    font-size: 12px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;
+  }
+  .confirmation-detail-value {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px; color: var(--text-primary);
+  }
+
+  /* View Toggle */
+  .view-toggle {
+    display: flex; gap: 3px;
+    background: var(--warm-bg-alt);
+    border-radius: 8px; padding: 4px;
+    margin-bottom: 36px;
+    width: 100%; max-width: 600px;
+    opacity: 0;
+    animation: fadeDown 0.5s ease 0.3s forwards;
+  }
+  .view-toggle-btn {
+    flex: 1;
+    padding: 9px 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10.5px; font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: none; border-radius: 6px;
+    cursor: pointer; transition: all 0.2s ease;
+    white-space: nowrap; text-align: center;
+    line-height: 1.3;
+  }
+  .view-toggle-btn.active {
+    background: var(--white);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+  }
+  .view-toggle-btn:hover:not(.active) { color: var(--text-secondary); }
+
+  /* Badges */
+  .invited-by {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--envis-green-light);
+    padding: 6px 12px; border-radius: 20px;
+    font-size: 13px; color: var(--envis-green);
+    margin-bottom: 20px;
+  }
+  .connected-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--envis-green-light);
+    color: var(--envis-green);
+    padding: 8px 14px; border-radius: 20px;
+    font-size: 13px; font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 24px;
+    max-width: 560px;
+    line-height: 1.5;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .step-transition { animation: fadeUp 0.35s ease forwards; }
+
+  @media (max-width: 580px) {
+    .page-wrapper { padding: 24px 12px 40px; }
+    .card { padding: 32px 24px; }
+    .card-title { font-size: 23px; }
+    .view-toggle-btn { font-size: 9.5px; padding: 7px 2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+  <div class="logo">Envis</div>
+
+  <div class="view-toggle">
+    <button class="view-toggle-btn active" onclick="showView('a-start')">A: Details</button>
+    <button class="view-toggle-btn" onclick="showView('a-goal')">A: Goal</button>
+    <button class="view-toggle-btn" onclick="showView('a-bank')">A: Bank</button>
+    <button class="view-toggle-btn" onclick="showView('a-waiting')">A: Waiting</button>
+    <button class="view-toggle-btn" onclick="showView('b-invite')">B: Invite</button>
+    <button class="view-toggle-btn" onclick="showView('b-bank')">B: Bank</button>
+    <button class="view-toggle-btn" onclick="showView('link-goal')">Link Goal</button>
+    <button class="view-toggle-btn" onclick="showView('complete')">Complete</button>
+  </div>
+
+  <!-- ========== VIEW 1: Partner A - Start ========== -->
+  <div id="view-a-start" class="card">
+    <div class="progress-bar">
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+    </div>
+    <h1 class="card-title">Start your weekly check-in together</h1>
+    <p class="card-subtitle">Envis sends you and your partner the same weekly household summary. No tracking, no judgment, just a shared picture and a gentle nudge to stay aligned.</p>
+    <div class="form-group">
+      <label class="form-label">Your first name</label>
+      <input type="text" class="form-input" placeholder="e.g. Sarah">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your partner's first name</label>
+      <input type="text" class="form-input" placeholder="e.g. James">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your partner's email</label>
+      <input type="email" class="form-input" placeholder="partner@email.com">
+      <p class="form-hint">We'll send them an invitation to join you</p>
+    </div>
+    <button class="btn-primary" onclick="showView('a-goal')">Continue</button>
+  </div>
+
+  <!-- ========== VIEW 2: Partner A - Goal ========== -->
+  <div id="view-a-goal" class="card" style="display:none;">
+    <div class="progress-bar">
+      <div class="progress-step completed"></div>
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+    </div>
+    <h1 class="card-title">What's one money thing you'd both like to feel better about?</h1>
+    <p class="card-subtitle">This doesn't need to be a number. It can be a feeling, a goal, or something you've been meaning to talk about.</p>
+    <div class="form-group">
+      <textarea class="form-input goal-input" placeholder="e.g. Save for a family holiday, stop worrying about the end of the month, build an emergency fund..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">If there's a target amount, add it here (optional)</label>
+      <input type="text" class="form-input" placeholder="e.g. £2,000">
+    </div>
+    <button class="btn-primary" onclick="showView('a-bank')">Continue</button>
+    <button class="btn-secondary" onclick="showView('a-start')">Back</button>
+  </div>
+
+  <!-- ========== VIEW 3: Partner A - Bank ========== -->
+  <div id="view-a-bank" class="card" style="display:none;">
+    <div class="progress-bar">
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+    </div>
+    <h1 class="card-title">Connect your bank account</h1>
+    <p class="card-subtitle">This lets Envis see your household's spending patterns. We use Open Banking, the same secure standard used by major UK banks.</p>
+    <div class="bank-connection-area">
+      <div class="bank-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
+      <p class="bank-title">Securely connect via Open Banking</p>
+      <p class="bank-desc">You'll be redirected to your bank to authorise read-only access. Envis can never move your money.</p>
+    </div>
+    <div class="trust-signals">
+      <div class="trust-item">
+        <div class="trust-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Read-only access. Envis can never make payments or move money.</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Your partner will never see your individual transactions. Only household totals.</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>FCA-regulated. The same standard used by Monzo, Starling, and all major banks.</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>You can disconnect at any time.</span>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="showView('a-waiting')">Connect your bank</button>
+    <button class="btn-secondary" onclick="showView('a-goal')">Back</button>
+    <p class="footer-note" style="margin-top:16px;">By connecting, you agree to Envis accessing your transaction data via Open Banking. We'll only ever use it to create your shared household summary.</p>
+  </div>
+
+  <!-- ========== VIEW 4: Partner A - Waiting for B ========== -->
+  <div id="view-a-waiting" class="card" style="display:none;">
+    <div class="progress-bar">
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step"></div>
+    </div>
+    <div style="text-align:center;">
+      <div class="connected-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Bank connected
+      </div>
+    </div>
+    <h1 class="card-title" style="text-align:center;">You're in. Now we need James.</h1>
+    <p class="card-subtitle" style="text-align:center;">We've sent an invitation to <strong>james@email.com</strong>. Once James connects their bank, you'll both choose which account tracks your holiday fund.</p>
+    <div class="promise-box">
+      <div class="promise-title">What happens next</div>
+      <ul class="promise-list">
+        <li>James receives an email invitation from Envis</li>
+        <li>They connect their bank (same process you just did)</li>
+        <li>You both choose which savings account tracks your goal</li>
+        <li>Your first digest arrives the following Sunday morning</li>
+      </ul>
+    </div>
+    <p class="card-subtitle" style="text-align:center; margin-bottom:0; font-size:13px;">Didn't get the email? Ask James to check spam, or <a href="#" style="color:var(--envis-green);">resend the invitation</a>.</p>
+  </div>
+
+  <!-- ========== VIEW 5: Partner B - Invitation ========== -->
+  <div id="view-b-invite" class="card" style="display:none;">
+    <div class="invited-by">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Invited by Sarah
+    </div>
+    <h1 class="card-title">Sarah would like to start a weekly money check-in with you</h1>
+    <p class="card-subtitle">Envis sends you both the same weekly household summary. It's a shared picture of how your money is going, with a gentle nudge to keep the conversation open.</p>
+    <div class="promise-box">
+      <div class="promise-title">Here's what we promise</div>
+      <ul class="promise-list">
+        <li>You'll both see the same information. No surprises.</li>
+        <li>Neither of you will ever see each other's individual transactions.</li>
+        <li>No tracking. No alerts. No judgment.</li>
+        <li>Just a weekly email with your household totals and one conversation starter.</li>
+      </ul>
+    </div>
+    <div class="confirmation-detail">
+      <div class="confirmation-detail-label">Your shared goal</div>
+      <div class="confirmation-detail-value">Save for a family holiday</div>
+    </div>
+    <div class="form-group" style="margin-top:20px;">
+      <label class="form-label">Confirm your first name</label>
+      <input type="text" class="form-input" value="James">
+    </div>
+    <button class="btn-primary" onclick="showView('b-bank')">Join and connect your bank</button>
+    <p class="footer-note" style="margin-top:16px;">Not interested? That's completely fine. Just ignore this page and nothing will happen.</p>
+  </div>
+
+  <!-- ========== VIEW 6: Partner B - Bank ========== -->
+  <div id="view-b-bank" class="card" style="display:none;">
+    <div class="invited-by">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Joining Sarah
+    </div>
+    <h1 class="card-title">Connect your bank account</h1>
+    <p class="card-subtitle">Same secure Open Banking connection. Envis uses this to build your shared household summary. Sarah will never see your individual transactions.</p>
+    <div class="bank-connection-area">
+      <div class="bank-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
+      <p class="bank-title">Securely connect via Open Banking</p>
+      <p class="bank-desc">Read-only access. Envis can never move your money or share your individual transactions.</p>
+    </div>
+    <div class="trust-signals">
+      <div class="trust-item">
+        <div class="trust-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Sarah will only see household totals, never your individual spending.</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>FCA-regulated and you can disconnect at any time.</span>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="showView('link-goal')">Connect your bank</button>
+  </div>
+
+  <!-- ========== VIEW 7: Link Goal to Account ========== -->
+  <div id="view-link-goal" class="card" style="display:none;">
+    <div class="progress-bar">
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step active"></div>
+    </div>
+
+    <div style="text-align:center; margin-bottom: 8px;">
+      <div class="connected-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Both banks connected
+      </div>
+    </div>
+
+    <h1 class="card-title">Where are you saving for your family holiday?</h1>
+    <p class="card-subtitle">Pick the account that holds your savings. We'll track the balance each week in your digest.</p>
+
+    <div class="account-list">
+      <label class="account-card selected" onclick="selectAccount(this)">
+        <input type="radio" name="goal_account" value="acc_1" checked>
+        <div class="account-radio"><div class="account-radio-dot"></div></div>
+        <div class="account-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+        </div>
+        <div class="account-info">
+          <div class="account-name">Holiday Pot</div>
+          <div class="account-provider">Monzo</div>
+        </div>
+        <div>
+          <div class="account-balance">&pound;870</div>
+          <div class="account-balance-label">balance</div>
+        </div>
+      </label>
+
+      <label class="account-card" onclick="selectAccount(this)">
+        <input type="radio" name="goal_account" value="acc_2">
+        <div class="account-radio"><div class="account-radio-dot"></div></div>
+        <div class="account-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+        </div>
+        <div class="account-info">
+          <div class="account-name">Savings Account</div>
+          <div class="account-provider">HSBC</div>
+        </div>
+        <div>
+          <div class="account-balance">&pound;3,420</div>
+          <div class="account-balance-label">balance</div>
+        </div>
+      </label>
+
+      <label class="account-card" onclick="selectAccount(this)">
+        <input type="radio" name="goal_account" value="acc_3">
+        <div class="account-radio"><div class="account-radio-dot"></div></div>
+        <div class="account-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+        </div>
+        <div class="account-info">
+          <div class="account-name">Cash ISA</div>
+          <div class="account-provider">Starling</div>
+        </div>
+        <div>
+          <div class="account-balance">&pound;5,100</div>
+          <div class="account-balance-label">balance</div>
+        </div>
+      </label>
+
+      <label class="account-card no-account" onclick="selectAccount(this)">
+        <input type="radio" name="goal_account" value="none">
+        <div class="account-radio"><div class="account-radio-dot"></div></div>
+        <div class="account-info">
+          <div class="account-name">We don't have a dedicated account yet</div>
+          <div class="account-provider">You can always link one later</div>
+        </div>
+      </label>
+    </div>
+
+    <p class="form-hint" style="margin-bottom: 16px; text-align: center;">Accounts are shown from across both your banks. We never reveal who owns which account.</p>
+
+    <button class="btn-primary" onclick="showView('complete')">Continue</button>
+  </div>
+
+  <!-- ========== VIEW 8: Complete ========== -->
+  <div id="view-complete" class="card" style="display:none;">
+    <div style="text-align:center;">
+      <div class="confirmation-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h1 class="card-title">You're both set up.</h1>
+      <p class="card-subtitle" style="margin-bottom:20px;">Every Sunday morning, you'll both receive the same weekly summary of your household finances and a conversation starter to help you stay on the same page.</p>
+    </div>
+
+    <div class="promise-box">
+      <div class="promise-title">What we promise</div>
+      <ul class="promise-list">
+        <li>No individual transaction tracking</li>
+        <li>No spending alerts or notifications</li>
+        <li>No judgment, ever</li>
+        <li>Just clarity and a conversation starter, once a week</li>
+      </ul>
+    </div>
+
+    <div class="confirmation-detail">
+      <div class="confirmation-detail-label">Your shared goal</div>
+      <div class="confirmation-detail-value">Save for a family holiday</div>
+    </div>
+
+    <div class="confirmation-detail">
+      <div class="confirmation-detail-label">Tracking from</div>
+      <div class="confirmation-detail-value">Holiday Pot (Monzo) &mdash; &pound;870</div>
+    </div>
+
+    <div class="confirmation-detail">
+      <div class="confirmation-detail-label">First digest arrives</div>
+      <div class="confirmation-detail-value">Sunday 9 March, 8:00am</div>
+    </div>
+
+    <div class="confirmation-detail">
+      <div class="confirmation-detail-label">Household</div>
+      <div class="confirmation-detail-value">Sarah &amp; James</div>
+    </div>
+
+    <p class="card-subtitle" style="text-align:center; margin-top:24px; margin-bottom:0; font-size:13.5px;">That's it. No app to download. No dashboard to check.<br>Just an email, once a week, for both of you.</p>
+  </div>
+
+  <p class="footer-note">This is a prototype of the Envis onboarding flow. Use the tabs above to navigate between views.</p>
+</div>
+
+<script>
+const viewIds = ['a-start','a-goal','a-bank','a-waiting','b-invite','b-bank','link-goal','complete'];
+
+function showView(id) {
+  viewIds.forEach(vid => {
+    const el = document.getElementById('view-' + vid);
+    if (el) { el.style.display = 'none'; el.classList.remove('step-transition'); }
+  });
+  const view = document.getElementById('view-' + id);
+  if (view) {
+    view.style.display = 'block';
+    view.style.opacity = '1';
+    void view.offsetWidth;
+    view.classList.add('step-transition');
+  }
+  const idx = viewIds.indexOf(id);
+  document.querySelectorAll('.view-toggle-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === idx);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectAccount(card) {
+  document.querySelectorAll('.account-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  card.querySelector('input[type="radio"]').checked = true;
+}
+</script>
+
+</body>
+</html>
